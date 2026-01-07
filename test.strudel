@@ -1,0 +1,51 @@
+// note("c4 d4 e4 f4 g4 a4 b4 c5").scale("C:major").sound("piano")
+
+samples('github:switchangel/breaks')
+setCps(170/60/4)
+
+/*
+const Structures =[
+  "{x ~!6 x ~ ~ x ~!3 x ~}%16",
+  "x*4",
+  "{~}"
+]
+
+const sawnotes = [
+  "[g2, d3]",
+  "[a2, c#3]",
+  "[b2, d3]",
+  "[b2, f#3]",
+  "[b2, c#3]"
+]
+
+anthem_notes: note(
+  pick(sawnotes,"{<0@3 1 2@2 3 4>}%2"))
+  .ply(4)
+  .sound("supersaw")
+  .lpf(slider(808.4,600,1000))
+  .hpf(200)
+  .release(0.5)
+*/
+BASSLINE: 
+  note("g#2@8 a#2@8 c3@13 d#3@3")
+    .struct("x*16")
+    .sustain(".75")
+    .sound("[square,sawtooth]")
+    .transpose("[-12,0]")
+    .coarse(2)
+    .decay(.75)
+    .lpf(slider(100,300,2000))
+    ._punchcard({width: 1000})
+
+
+$: s("breaks/2").fit()
+  .scrub(
+    irand(16)
+    .div(16)
+    .seg(8)
+    .rib("<4 20 200>",1)
+  )
+  .orbit(2)
+  ._scope()
+
+$: s("white!8").decay(.08).gain(.4)
