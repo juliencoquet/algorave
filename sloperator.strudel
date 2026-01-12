@@ -1,26 +1,37 @@
 // SLOPERATOR
 
+/* Tempo and misc. settings */
 setCps(140/60/4)
+
+/* External references */
+//samples('github:juliencoquet/strudel-samples')
+
+/* FUNCTIONS */
+register('acidenv',(x,pat)=> pat.lpf(100)
+  .lpenv(x *9).lps(0.1).lpd(.1).lpq(2)
+)
+
+/* SLIDERS */
 const lpf1 = slider(1720,400,2000)
 const lpf2 = slider(1519,1000,4000)
 
+
+const notes = "c cs d f"
+_$MELODY1: n(notes).add(7).seg(16).scale("C4:major").s("gm_violin")
+_$FOCUS: s("focuson")
+
 $BEAT: s("sbd!4")
-  ._scope()
   .duck("2:3:4").duckattack(.2).duckdepth(.8)
-  .lpf(lpf2)
-  .decay(.9)
+  .decay(.9)._scope()
 
 $DRUMS: stack(
-  s("hh!8").orbit(2)
+  s("hh!8").orbit(2),
+  s("lt<- - - x>")
 )
 
-$BASS: n(
-    irand(10)
-    .sub(7)
-    .seg(16)
-    )
-    .scale("c:minor")
+$BASS: n(irand(10).sub(7).seg(16))
+    .scale("c:minor:pentatonic")
   .s("sawtooth").rib(46,1)
-  .lpf(lpf1)
-  .lpenv(slider(3.024,0,8)).lpq(12)
+  .acidenv(slider(1630.4,400,2000))
+  .lpenv(slider(5.32,0,8)).lpq(12)
   .orbit(2)._pianoroll()
